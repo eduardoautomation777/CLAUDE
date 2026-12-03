@@ -1,0 +1,18 @@
+{
+  "account": "Brava Coffee Co.",
+  "contacts": [
+    { "name": "Ana Ruiz", "email": "ana@brava.example" },
+    { "name": "Leo Paz", "email": "leo@brava.example" }
+  ],
+  "orders": [
+    {
+      "id": 1042,
+      "items": [
+        { "sku": "ETH-250", "qty": 2 },
+        { "sku": "COL-1K", "qty": 1 },
+        { "sku": "MUG-01", "qty": 4 }
+      ],
+      "shipping": { "carrier": "Estafeta", "cost": 129.0, "tracking": null }
+    }
+  ]
+}
