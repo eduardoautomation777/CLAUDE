@@ -1,1 +1,82 @@
+"SoporteMX" bot
+"whatsapp" canal.tipo
+"+528441234567"  canal.numero 
+"facturacion" (el de la lista intenciones) intenciones [1]
+"Mándame tu RFC." respuestas [1].texto
+"saludo" (el que está dentro de respuestas, no el de intenciones) respuestas[0].intencion
+
+"horarios" intenciones[2]
+"¡Hola! ¿Cómo te ayudo?" respuestas[0].texto
+
+
+{
+  "id": "msg_01",
+  "modelo": "claude-opus-5",
+  "usuario": {
+    "nombre": "Jose",
+    "plan": "pro"
+  },
+  "tokens_usados": 128
+}
+
+"pro" usuario.plan
+"claude-opus-5" modelo
+128  tokens_usados
+"Jose" usuario.nombre
+
+{
+  "conversacion_id": "conv_8821",
+  "resuelto": false,
+  "mensajes": [
+    { "rol": "user",      "texto": "Hola",              "hora": "10:02" },
+    { "rol": "assistant", "texto": "¿En qué te ayudo?", "hora": "10:02" },
+    { "rol": "user",      "texto": "Quiero mi factura", "hora": "10:05" }
+  ]
+}
+
+"Quiero mi factura" mensajes[2].texto
+"assistant" mensajes[1].rol
+"10:05" mensajes[2].hora
+false resuelto
+el rol del primer mensaje mensajes[0].rol
+
+
+{
+  "evento": "ticket.actualizado",
+  "intentos": [1, 2, 5],
+  "datos": {
+    "ticket": {
+      "clave": "SUP-412",
+      "etiquetas": ["urgente", "facturacion"],
+      "asignado": null,
+      "comentarios": [
+        {
+          "autor": { "nombre": "Ana", "equipo": "soporte" },
+          "texto": "Revisando",
+          "adjuntos": []
+        },
+        {
+          "autor": { "nombre": "Luis", "equipo": "finanzas" },
+          "texto": "Ya se emitió",
+          "adjuntos": [
+            { "archivo": "factura.pdf",     "tamano_kb": 240 },
+            { "archivo": "comprobante.png", "tamano_kb": 85  }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+"facturacion" datos.ticket.etiquetas[1]
+"finanzas" datos.ticket.comentarios[1].autor.equipo
+85 datos.ticket.comentarios[1].adjuntos[1].tamano_kb
+5 intentos.[2]
+null datos.ticket.asignado
+"Revisando" datos.ticket.comentarios[0].texto
+
+
+
+
+
 
