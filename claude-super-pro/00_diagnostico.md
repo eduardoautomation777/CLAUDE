@@ -12,3 +12,9 @@ variables de entorno: 2
 SQL: 2
 
 
+
+email segundo contacto: leo@brava.example
+items pedido 1042: 7
+shipping carrier: 129
+
+
