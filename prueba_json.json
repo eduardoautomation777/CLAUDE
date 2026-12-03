@@ -1,18 +1,14 @@
 {
-  "account": "Brava Coffee Co.",
-  "contacts": [
-    { "name": "Ana Ruiz", "email": "ana@brava.example" },
-    { "name": "Leo Paz", "email": "leo@brava.example" }
-  ],
-  "orders": [
-    {
-      "id": 1042,
-      "items": [
-        { "sku": "ETH-250", "qty": 2 },
-        { "sku": "COL-1K", "qty": 1 },
-        { "sku": "MUG-01", "qty": 4 }
-      ],
-      "shipping": { "carrier": "Estafeta", "cost": 129.0, "tracking": null }
-    }
+  "bot": "SoporteMX",
+  "version": 2,
+  "activo": true,
+  "canal": {
+    "tipo": "whatsapp",
+    "numero": "+528441234567"
+  },
+  "intenciones": ["saludo", "facturacion", "horarios"],
+  "respuestas": [
+    { "intencion": "saludo",      "texto": "¡Hola! ¿Cómo te ayudo?" },
+    { "intencion": "facturacion", "texto": "Mándame tu RFC." }
   ]
 }
