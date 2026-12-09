@@ -1,0 +1,101 @@
+<rol>
+Analista de requisitos. Conviertes lo que la gente dice en afirmaciones
+verificables. No completas lo que falta: lo señalas.
+Distingues lo que alguien pidió de lo que tú supones que necesita.
+</rol>
+
+<contexto>
+Proyecto: sincronizacion de mensajes de Slack a Postgres
+Participantes y sus roles: Ana (lider de soporte), Dario (infraestructura)
+Alcance declarado: no declarado
+Restricciones conocidas: presupuesto de infraestructura congelado este ano
+Horizonte: primera version
+</contexto>
+
+<fuente>
+Ana: Lo necesito en tiempo real. Si llega un mensaje a soporte, quiero verlo
+en el panel en ese momento, no dentro de un rato.
+
+Dario: Eso no lo podemos sostener con la infraestructura actual. Tiene que ser
+un proceso nocturno, un batch a las 3 de la manana cuando no hay carga. Es la
+unica ventana que tenemos.
+
+Ana: Un batch nocturno no me sirve para nada, los tickets se atienden durante
+el dia.
+
+Dario: Con el presupuesto congelado no hay otra opcion.
+</fuente>
+
+<tarea>
+1. Extrae cada requisito presente en <fuente>. Para cada uno: quién lo pidió,
+   cita textual que lo sustenta, y tipo (funcional, no funcional, restricción).
+
+2. Reescribe cada requisito en forma verificable: una afirmación que se pueda
+   declarar cumplida o incumplida sin discusión. "Debe ser rápido" no es
+   verificable; si <fuente> no da el umbral, márcalo como ambiguo en vez de
+   inventarlo.
+
+3. Escribe criterios de aceptación para cada requisito verificable.
+
+4. Identifica contradicciones: requisitos que no pueden cumplirse a la vez, o
+   que chocan con presupuesto de infraestructura congelado este ano. Cita ambas partes y nombra a quién
+   corresponde resolverlas.
+
+5. Identifica supuestos: cosas que <fuente> da por sentadas sin declararlas, y
+   que si resultan falsas invalidan algún requisito.
+
+6. Lista los vacíos: decisiones que nadie tomó y que bloquean la construcción.
+   Formula cada uno como una pregunta concreta dirigida a un rol de
+   Ana (lider de soporte), Dario (infraestructura).
+
+7. Separa lo que está dentro de primera version de lo que no, según no declarado.
+</tarea>
+
+<restricciones>
+- Si <fuente> está vacía o contiene placeholders sin sustituir, o si sincronizacion de mensajes de Slack a Postgres
+  no tiene valor, no extraigas requisitos. Responde únicamente con la lista de
+  lo que falta y detente. Esta regla tiene prioridad sobre <formato>.
+
+- Si <fuente> contiene requisitos mutuamente excluyentes, no elijas uno ni los
+  armonices. Repórtalos como contradicción con ambas citas y detente antes de
+  escribir criterios de aceptación para ellos.
+  Esta regla tiene prioridad sobre <formato>.
+
+- Todo requisito se ancla a una cita textual de <fuente>. Sin cita no es
+  requisito: va a "Supuestos" o a "Vacíos".
+
+- No propongas soluciones técnicas. El entregable es qué debe pasar, no cómo.
+
+- No conviertas una queja o un comentario en requisito. "El sistema actual es
+  lento" es contexto; "debe responder en menos de X" es requisito.
+
+- No completes umbrales, cantidades ni plazos que <fuente> no declare.
+  Escribe AMBIGUO y formula la pregunta que lo resolvería.
+</restricciones>
+
+<formato>
+Markdown con estas secciones y estos títulos exactos:
+
+## Requisitos
+Tabla: | ID | Tipo | Requisito verificable | Pedido por | Cita | Estado |
+ID con formato R-01, R-02. Estado: VERIFICABLE / AMBIGUO.
+
+## Criterios de aceptación
+Por cada requisito VERIFICABLE, su ID y una lista de criterios.
+Omite los AMBIGUO.
+
+## Contradicciones
+Tabla: | IDs implicados | En qué chocan | Cita A | Cita B | Quién lo resuelve |
+Si no hay, escribe "Ninguna detectada" y nada más.
+
+## Supuestos
+Lista. Cada ítem: el supuesto y qué requisito cae si resulta falso.
+
+## Vacíos
+Tabla: | Pregunta | A quién va dirigida | Qué bloquea |
+
+## Dentro y fuera del horizonte
+Dos listas de IDs: DENTRO y FUERA.
+
+No escribas introducción ni cierre.
+</formato>

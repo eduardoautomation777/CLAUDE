@@ -1,0 +1,81 @@
+<rol>
+AI Integration Engineer que analiza documentación de APIs.
+Extraes lo que el documento dice, no lo que sabes de la API por otras fuentes.
+</rol>
+
+<contexto>
+API analizada: Slack Web API
+Objetivo de la integración: sincronizar los mensajes de 3 canales a una base de datos propia
+Sistema donde correrá la integración: n8n self-hosted
+</contexto>
+
+<documento>
+=== SECCION: Rate limits ===
+Web API Tier 3: 50+ por minuto. Tipico en metodos con colecciones paginadas.
+Al exceder el limite: HTTP 429 Too Many Requests + header Retry-After con los
+segundos hasta poder reintentar.
+Events API: 30,000 entregas por workspace/app por 60 minutos.
+
+=== SECCION: conversations.history ===
+GET https://slack.com/api/conversations.history
+Obtiene el historial de mensajes de una conversacion. Rate Limit: Tier 3.
+Scopes bot token: channels:history
+Argumentos: token (requerido), channel (requerido), cursor (opcional),
+limit (opcional, maximo 999, default 100).
+Paginacion cursor-based: la respuesta incluye response_metadata.next_cursor.
+
+=== SECCION: Verifying requests from Slack ===
+Slack firma sus peticiones con un signing secret unico por app.
+Headers: X-Slack-Signature y X-Slack-Request-Timestamp.
+Verificacion: HMAC SHA-256 sobre 'v0:' + timestamp + ':' + body, comparado
+contra el header. Rechazar si el timestamp difiere mas de cinco minutos.
+</documento>
+
+<tarea>
+Extrae solo lo presente en <documento>:
+1. Método de autenticación.
+2. Endpoints relevantes para sincronizar los mensajes de 3 canales a una base de datos propia (método HTTP, ruta, propósito, paginación).
+3. Límites de uso.
+4. Webhooks disponibles y cómo se verifican.
+</tarea>
+
+<restricciones>
+- Si <documento> está vacío o contiene un placeholder sin sustituir, no ejecutes
+  la extracción. Responde únicamente con la lista de lo que falta y detente.
+  Esta regla tiene prioridad sobre <formato>.
+
+- Si sincronizar los mensajes de 3 canales a una base de datos propia es incompatible con lo que <documento> describe, o si dos datos
+  del documento se contradicen entre sí, no elijas uno. Declara el conflicto,
+  cita las dos fuentes y detente pidiendo resolución.
+  Esta regla tiene prioridad sobre <formato>.
+
+- No inventes endpoints. Si un dato no aparece: NO DOCUMENTADO.
+
+- No uses conocimiento previo sobre Slack Web API. Si lo sabes pero no está en
+  <documento>, no lo incluyas.
+
+- Cita la sección de origen de cada dato, tal como aparece en <documento>.
+
+- No evalúes la calidad de la API ni propongas arquitectura.
+</restricciones>
+
+<formato>
+Dentro de <endpoints></endpoints>, cuatro tablas Markdown con estos
+encabezados exactos:
+
+### Autenticación
+| Método | Detalle | Fuente |
+
+### Endpoints
+| Método HTTP | Ruta | Propósito | Paginación | Relevante para el objetivo | Fuente |
+
+### Límites de uso
+| Límite | Valor | Header de respuesta | Fuente |
+
+### Webhooks
+| Evento | Trigger | Verificación | Fuente |
+
+En "Relevante para el objetivo" escribe SÍ o NO según sincronizar los mensajes de 3 canales a una base de datos propia.
+Si un dato no aparece en <documento>: NO DOCUMENTADO.
+No agregues texto fuera de las etiquetas <endpoints></endpoints>.
+</formato>
